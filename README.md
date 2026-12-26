@@ -13,24 +13,26 @@
 
 <p align="center">
   <a href="https://github.com/srshah207/hygiene/actions/workflows/ci.yml"><img src="https://github.com/srshah207/hygiene/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/srshah207/hygiene/releases"><img src="https://img.shields.io/github/v/release/srshah207/hygiene" alt="Latest release"></a>
+  <a href="https://github.com/srshah207/hygiene/releases/latest"><img src="https://img.shields.io/github/v/release/srshah207/hygiene" alt="Latest release"></a>
+  <a href="https://github.com/srshah207/hygiene/releases"><img src="https://img.shields.io/github/downloads/srshah207/hygiene/total" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%20%2B%20WSL-0D9488" alt="Platform: Windows + WSL">
+  <img src="https://img.shields.io/badge/dependencies-0-0D9488" alt="Dependencies: 0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
-```text
-hygiene v0.4.0 - cleaner for Windows + WSL dev machines
-scanning... (WSL sizes take a few seconds)
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#what-it-cleans">What it cleans</a> ·
+  <a href="#safety-model">Safety model</a> ·
+  <a href="#what-hygiene-deliberately-never-touches">What it never touches</a>
+</p>
 
-   1.  Windows Temp                            413.1 MB  user temp files (safe)
-   2.  Developer package caches                   1.2 GB  npm, yarn, pnpm, pip, uv, cargo, go, gradle...
-   3.  Browser caches                             1.4 GB  Chrome/Edge/Brave/Firefox - close browsers first
-   ...
-  12.  WSL dev caches                             1.0 MB  sccache, pip, Gradle, HF, apt archives (WSL)
-  16.  Post-upgrade leftovers (needs admin)      2.8 GB  WinREAgent, Windows.old, upgrade/driver leftovers
-  17.  WinSxS cleanup (DISM) (needs admin)               DISM component store; takes several minutes
+<p align="center">
+  <img src="assets/demo.svg" width="880" alt="Sample output of hygiene --list: 17 cleanup items with their sizes and a total of 11.75 GB reclaimable.">
+</p>
 
-  Total reclaimable:  4.21 GB
-```
+<p align="center"><sub>Sample output of <code>hygiene --list</code>. It shows sizes and cleans nothing.</sub></p>
 
 ## Why
 
@@ -46,8 +48,22 @@ an explicit allowlist entry, reviewed in the source you are running.**
 
 ### Download
 
-1. Grab `hygiene-windows-x86_64.exe` from [Releases](../../releases).
-2. Rename it to `hygiene.exe` and put it on your `PATH`.
+In PowerShell:
+
+```powershell
+iwr https://github.com/srshah207/hygiene/releases/latest/download/hygiene-windows-x86_64.exe -OutFile hygiene.exe
+.\hygiene.exe --list        # shows sizes, cleans nothing
+```
+
+Then move `hygiene.exe` to a folder on your `PATH`. You can also download it
+by hand from [Releases](../../releases).
+
+To verify the download, compare this hash with the
+`hygiene-windows-x86_64.exe.sha256` file on the release page:
+
+```powershell
+(Get-FileHash hygiene.exe -Algorithm SHA256).Hash.ToLower()
+```
 
 ### Build from source
 
@@ -167,6 +183,9 @@ checksummed `hygiene-windows-x86_64.exe` on GitHub Releases.
 
 Issues and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). The one
 hard rule: keep the safety model intact.
+
+Found a way to make `hygiene` delete something it should not? Please report
+it privately — see [SECURITY.md](SECURITY.md).
 
 ## License
 

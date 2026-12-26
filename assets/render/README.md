@@ -9,6 +9,7 @@
 | `../logo.svg` | Horizontal lockup (badge + lowercase wordmark). Wordmark adapts to dark mode via `prefers-color-scheme`. |
 | `social.html` | GitHub social preview source (1280x640). |
 | `icon.html`, `icon-small.html`, `logo.html` | Viewport-filling wrappers used for rasterization. |
+| `demo.py` | Generator for `../demo.svg`, the animated `hygiene --list` sample in the README. |
 
 ## Rendered artifacts (committed)
 
@@ -32,3 +33,13 @@ Notes:
 - Assets containing text (`logo.html`) need `--blink-settings=preferredColorScheme=1`
   so the wordmark renders in its dark-ink light-scheme color.
 - `hygiene.ico` is assembled from the PNGs with PNG-embedded entries (no legacy BMP).
+
+## README demo
+
+`demo.svg` mirrors the real `hygiene --list` layout (labels and descriptions
+come from `src/catalog.rs`; the sizes are sample numbers). After changing the
+catalog, update the rows in `demo.py` and regenerate:
+
+```bash
+python3 assets/render/demo.py assets/demo.svg
+```

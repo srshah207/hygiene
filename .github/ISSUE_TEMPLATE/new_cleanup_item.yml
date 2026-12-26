@@ -1,0 +1,30 @@
+name: New cleanup item
+description: Suggest a cache or leftover that hygiene should be able to clean.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: path
+    attributes:
+      label: Path or location
+      description: The exact folder or file pattern, for example `%LOCALAPPDATA%\SomeTool\Cache`
+    validations:
+      required: true
+  - type: textarea
+    id: regenerates
+    attributes:
+      label: What rebuilds it?
+      description: Which program recreates this data, and when?
+    validations:
+      required: true
+  - type: textarea
+    id: worst-case
+    attributes:
+      label: Worst case if it is deleted
+      description: What does the user lose? A slow first start, a re-download, a login?
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Typical size
+      description: Roughly how much space does it take on your machine?
