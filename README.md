@@ -34,6 +34,19 @@
 
 <p align="center"><sub>Sample output of <code>hygiene --list</code>. It shows sizes and cleans nothing.</sub></p>
 
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>Safe by design</b><br>Every path it deletes is a hardcoded allowlist entry. Nothing is found by wildcard at delete time, and symlinks are never followed.</td>
+    <td width="33%" valign="top"><b>One small binary</b><br>A single ~350 KB <code>.exe</code> with zero dependencies. Nothing to install and nothing left behind.</td>
+    <td width="33%" valign="top"><b>Fully offline</b><br>No network access and no telemetry. It only talks to your disk.</td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Built for dev machines</b><br>17 cleanup items, from npm, pip, cargo and Gradle caches to GPU shader caches and crash dumps.</td>
+    <td valign="top"><b>WSL and Docker aware</b><br>Cleans caches in every WSL distro and shrinks WSL and Docker disk images.</td>
+    <td valign="top"><b>Preview first</b><br><code>--list</code> and <code>--dry-run</code> show exactly what would go before anything is touched.</td>
+  </tr>
+</table>
+
 ## Why
 
 Developer machines leak disk space in places Explorer doesn't tell you about:
